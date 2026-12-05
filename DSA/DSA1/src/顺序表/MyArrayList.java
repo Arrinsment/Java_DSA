@@ -55,20 +55,19 @@ public class MyArrayList {
         }
 
         //他的拆入思路实际上是分为2步
-        //1.为要去插入的元素挪位置
-        //从最后一个有效元素开始到要拆入的位置整体去往后移动,[1,2,3,4]-->[1, ,2,3,4](插入到下标为1的位置)
-        //2.开始去插入元素
+        //1.为要去插入的元素挪位置(这里相当于把每个元素,往后面备份一份,不是真的移动)
+        //从 最后一个 有效元素开始到要拆入的位置整体去往后移动, [1,2,3,4]-->[1,2,2,3,4](插入到下标为1的位置)
+        //2.开始去插入元素(把下标为1的元素替换掉)
 
         //1.挪位置
-        for (int i = index; i < size(); i++) {
-            elementData[i + 1] = elementData[i];
+        for (int i = size; i >index; i++) {
+            elementData[i ] = elementData[i-1];
         }
         //2.插入元素
         elementData[index] = e;
         size++;
         return true;
     }
-
 
     //-----------------------4.根据下标去获取元素----------------------------
 
@@ -83,7 +82,6 @@ public class MyArrayList {
         }
         return elementData[index];
     }
-
 
     //-----------------------5.删除指定下标位置的元素------------------
 
@@ -153,8 +151,6 @@ public class MyArrayList {
     public void clear(){
         size=0;
     }
-
-    //
 
     //测试
     public static void main(String[] args) {
